@@ -27,6 +27,8 @@ app.include_router(upload.router)
 app.include_router(analyze.router)
 app.include_router(export.router)
 
+app.mount("/static", StaticFiles(directory="static"), name="static")
+
 templates = Jinja2Templates(directory="app/templates")
 
 
